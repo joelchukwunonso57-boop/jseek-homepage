@@ -2,246 +2,141 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="JSEEK - Your Home of Credible Results">
-  <title>JSEEK - Your Home of Credible Results</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JSEEK - Your Home of Credible Results">
+<title>JSEEK - Your Home of Credible Results</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #87CEEB;
-      color: #173b50;
-      min-height: 100vh;
-    }
-
-    header {
-      text-align: center;
-      padding: 65px 15px 25px;
-    }
-
-    .logo {
-      font-size: 55px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: #ffffff;
-    }
-
-    .tagline {
-      font-size: 17px;
-      margin-top: 12px;
-      color: #173b50;
-    }
-
-    .search-area {
-      max-width: 720px;
-      margin: 30px auto 15px;
-      padding: 0 18px;
-    }
-
-    .search-box {
-      display: flex;
-      background: white;
-      border-radius: 35px;
-      padding: 7px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.10);
-    }
-
-    .search-box input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      outline: none;
-      padding: 14px 17px;
-      font-size: 16px;
-      border-radius: 30px;
-    }
-
-    .search-box button {
-      border: none;
-      background: #1675a5;
-      color: white;
-      padding: 0 25px;
-      border-radius: 30px;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .categories {
-      display: flex;
-      justify-content: center;
-      gap: 30px;
-      flex-wrap: wrap;
-      margin: 25px 10px 45px;
-    }
-
-    .categories a {
-      text-decoration: none;
-      color: #173b50;
-      font-weight: bold;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .categories a:hover {
-      color: white;
-    }
-
-    main {
-      max-width: 1100px;
-      margin: auto;
-      padding: 0 20px 50px;
-    }
-
-    .section {
-      background: rgba(255,255,255,0.92);
-      border-radius: 14px;
-      padding: 23px;
-      margin-bottom: 25px;
-      min-height: 150px;
-    }
-
-    .section h2 {
-      font-size: 22px;
-      margin-bottom: 18px;
-      color: #145477;
-    }
-
-    .empty-message {
-      color: #687b87;
-      font-size: 14px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #173b50;
-      font-size: 13px;
-    }
-
-    @media (max-width: 500px) {
-      header {
-        padding-top: 45px;
-      }
-
-      .logo {
-        font-size: 45px;
-      }
-
-      .categories {
-        gap: 20px;
-      }
-
-      .search-box button {
-        padding: 0 17px;
-      }
-    }
-  </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#87CEEB;color:#173b50;min-height:100vh}
+header{text-align:center;padding:55px 15px 20px}
+.logo{font-size:55px;font-weight:800;color:white;letter-spacing:2px}
+.tagline{font-size:17px;margin-top:12px}
+.search-area{max-width:720px;margin:30px auto 15px;padding:0 18px}
+.search-box{display:flex;background:white;border-radius:35px;padding:7px}
+.search-box input{flex:1;min-width:0;border:none;outline:none;padding:14px 17px;font-size:16px}
+.search-box button{border:none;background:#1675a5;color:white;padding:0 25px;border-radius:30px;font-size:15px}
+.categories{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin:25px 10px 40px}
+.categories button{border:0;background:none;color:#173b50;font-weight:bold;font-size:16px;cursor:pointer}
+.categories button.active{color:white;text-decoration:underline}
+main{max-width:1100px;margin:auto;padding:0 20px 50px}
+.section{background:rgba(255,255,255,.94);border-radius:14px;padding:23px;margin-bottom:25px;min-height:130px}
+.section h2{font-size:22px;margin-bottom:18px;color:#145477}
+.empty{color:#687b87;font-size:14px}
+.result{padding:14px 0;border-bottom:1px solid #ddd}
+.result a{color:#1269a0;font-size:18px;text-decoration:none;font-weight:bold}
+.result .url{color:#26764d;font-size:13px;margin:5px 0}
+.result p{font-size:14px;line-height:1.5}
+.status{font-size:14px;color:#526d7c;margin-bottom:12px}
+footer{text-align:center;padding:25px;font-size:13px}
+@media(max-width:500px){.logo{font-size:45px}.categories{gap:20px}.search-box button{padding:0 17px}}
+</style>
 </head>
 
 <body>
+<header>
+<div class="logo">JSEEK</div>
+<p class="tagline">Your Home of Credible Results</p>
+</header>
 
-  <header>
-    <div class="logo">JSEEK</div>
-    <p class="tagline">Your Home of Credible Results</p>
-  </header>
+<div class="search-area">
+<form class="search-box" id="searchForm">
+<input type="search" id="searchInput" placeholder="Search the web..." required>
+<button type="submit" id="searchButton">Search</button>
+</form>
+</div>
 
-  <div class="search-area">
-    <form class="search-box" id="searchForm">
-      <input
-        type="search"
-        id="searchInput"
-        placeholder="Search the web..."
-        required
-      >
-      <button type="submit">Search</button>
-    </form>
-  </div>
+<nav class="categories">
+<button class="active" data-category="Web">Web</button>
+<button data-category="Images">Images</button>
+<button data-category="News">News</button>
+<button data-category="Videos">Videos</button>
+</nav>
 
-  <nav class="categories">
-    <a href="#" data-category="Web">Web</a>
-    <a href="#" data-category="Images">Images</a>
-    <a href="#" data-category="News">News</a>
-    <a href="#" data-category="Videos">Videos</a>
-  </nav>
+<main>
+<section class="section">
+<h2>Trending News</h2>
+<p class="empty">Trending news feeds will be connected in a later development stage.</p>
+</section>
 
-  <main>
-    <section class="section">
-      <h2>Trending News</h2>
-      <p class="empty-message">
-        Discover important and trending news from around the world.
-      </p>
-    </section>
+<section class="section">
+<h2>Trending Videos</h2>
+<p class="empty">Trending video feeds will be connected in a later development stage.</p>
+</section>
 
-    <section class="section">
-      <h2>Trending Videos</h2>
-      <p class="empty-message">
-        Explore interesting and trending videos from around the world.
-      </p>
-    </section>
+<section class="section" id="results">
+<h2>Search Results</h2>
+<p class="empty">Enter a search to explore JSEEK.</p>
+</section>
+</main>
 
-    <section class="section" id="results">
-      <h2>Search Results</h2>
-      <p class="empty-message">
-        Your search results will appear here.
-      </p>
-    </section>
-  </main>
+<footer>© 2026 JSEEK. Your Home of Credible Results.</footer>
 
-  <footer>
-    © 2026 JSEEK. Your Home of Credible Results.
-  </footer>
+<script>
+const API = "https://jseek-search-api-eb46.joelchukwunonso57.workers.dev";
+const form = document.getElementById("searchForm");
+const input = document.getElementById("searchInput");
+const results = document.getElementById("results");
+const searchButton = document.getElementById("searchButton");
+let category = "Web";
 
-  <script>
-    const form = document.getElementById("searchForm");
-    const input = document.getElementById("searchInput");
-    const results = document.getElementById("results");
+function safeText(value) {
+  return String(value || "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
+}
 
-    form.addEventListener("submit", function(event) {
-      event.preventDefault();
+document.querySelectorAll(".categories button").forEach(button => {
+  button.addEventListener("click", () => {
+    category = button.dataset.category;
+    document.querySelectorAll(".categories button").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    input.placeholder = "Search " + category.toLowerCase() + "...";
+  });
+});
 
-      const query = input.value.trim();
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const query = input.value.trim();
+  if (!query) return;
 
-      if (!query) return;
+  results.innerHTML = "<h2>Search Results</h2><p class='status'>Searching JSEEK...</p>";
+  searchButton.disabled = true;
 
-      results.innerHTML = `
-        <h2>Search Results</h2>
-        <p class="empty-message">
-          Search for "${escapeHTML(query)}" will be connected
-          to the JSEEK search system in the next development stage.
-        </p>
-      `;
+  try {
+    if (category !== "Web") {
+      results.innerHTML = "<h2>Search Results</h2><p class='empty'>" + category + " search is coming in a later development stage. Web search is currently available.</p>";
+      return;
+    }
 
-      results.scrollIntoView({ behavior: "smooth" });
-    });
+    const response = await fetch(API + "/search?q=" + encodeURIComponent(query));
+    if (!response.ok) throw new Error("Search request failed");
 
-    function escapeHTML(text) {
-      return text.replace(/[&<>"']/g, function(char) {
-        return {
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#039;"
-        }[char];
+    const data = await response.json();
+
+    let html = "<h2>Search Results</h2>";
+    html += "<p class='status'>" + data.totalResults + " results found in the JSEEK index.</p>";
+
+    if (!data.results || data.results.length === 0) {
+      html += "<p class='empty'>No indexed webpages found for this search yet.</p>";
+    } else {
+      data.results.forEach(item => {
+        html += "<div class='result'>";
+        html += "<a href='" + safeText(item.url) + "' target='_blank' rel='noopener noreferrer'>" + safeText(item.title) + "</a>";
+        html += "<div class='url'>" + safeText(item.url) + "</div>";
+        html += "<p>" + safeText(item.description || item.snippet) + "</p>";
+        html += "</div>";
       });
     }
 
-    document.querySelectorAll(".categories a").forEach(function(link) {
-      link.addEventListener("click", function(event) {
-        event.preventDefault();
-        input.placeholder = "Search " + this.dataset.category + "...";
-        input.focus();
-      });
-    });
-  </script>
-
+    results.innerHTML = html;
+  } catch (error) {
+    results.innerHTML = "<h2>Search Results</h2><p class='empty'>JSEEK could not complete the search. Please try again.</p>";
+  } finally {
+    searchButton.disabled = false;
+  }
+});
+</script>
 </body>
-  </html>
-  
+</html>
