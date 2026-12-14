@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JSEEK - Your Home of Credible Results">
+  <title>JSEEK - Your Home of Credible Results</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #87CEEB;
+      color: #173b50;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 65px 15px 25px;
+    }
+
+    .logo {
+      font-size: 55px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #ffffff;
+    }
+
+    .tagline {
+      font-size: 17px;
+      margin-top: 12px;
+      color: #173b50;
+    }
+
+    .search-area {
+      max-width: 720px;
+      margin: 30px auto 15px;
+      padding: 0 18px;
+    }
+
+    .search-box {
+      display: flex;
+      background: white;
+      border-radius: 35px;
+      padding: 7px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      padding: 14px 17px;
+      font-size: 16px;
+      border-radius: 30px;
+    }
+
+    .search-box button {
+      border: none;
+      background: #1675a5;
+      color: white;
+      padding: 0 25px;
+      border-radius: 30px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .categories {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin: 25px 10px 45px;
+    }
+
+    .categories a {
+      text-decoration: none;
+      color: #173b50;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .categories a:hover {
+      color: white;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 20px 50px;
+    }
+
+    .section {
+      background: rgba(255,255,255,0.92);
+      border-radius: 14px;
+      padding: 23px;
+      margin-bottom: 25px;
+      min-height: 150px;
+    }
+
+    .section h2 {
+      font-size: 22px;
+      margin-bottom: 18px;
+      color: #145477;
+    }
+
+    .empty-message {
+      color: #687b87;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #173b50;
+      font-size: 13px;
+    }
+
+    @media (max-width: 500px) {
+      header {
+        padding-top: 45px;
+      }
+
+      .logo {
+        font-size: 45px;
+      }
+
+      .categories {
+        gap: 20px;
+      }
+
+      .search-box button {
+        padding: 0 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">JSEEK</div>
+    <p class="tagline">Your Home of Credible Results</p>
+  </header>
+
+  <div class="search-area">
+    <form class="search-box" id="searchForm">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search the web..."
+        required
+      >
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <nav class="categories">
+    <a href="#" data-category="Web">Web</a>
+    <a href="#" data-category="Images">Images</a>
+    <a href="#" data-category="News">News</a>
+    <a href="#" data-category="Videos">Videos</a>
+  </nav>
+
+  <main>
+    <section class="section">
+      <h2>Trending News</h2>
+      <p class="empty-message">
+        Discover important and trending news from around the world.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Trending Videos</h2>
+      <p class="empty-message">
+        Explore interesting and trending videos from around the world.
+      </p>
+    </section>
+
+    <section class="section" id="results">
+      <h2>Search Results</h2>
+      <p class="empty-message">
+        Your search results will appear here.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 JSEEK. Your Home of Credible Results.
+  </footer>
+
+  <script>
+    const form = document.getElementById("searchForm");
+    const input = document.getElementById("searchInput");
+    const results = document.getElementById("results");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const query = input.value.trim();
+
+      if (!query) return;
+
+      results.innerHTML = `
+        <h2>Search Results</h2>
+        <p class="empty-message">
+          Search for "${escapeHTML(query)}" will be connected
+          to the JSEEK search system in the next development stage.
+        </p>
+      `;
+
+      results.scrollIntoView({ behavior: "smooth" });
+    });
+
+    function escapeHTML(text) {
+      return text.replace(/[&<>"']/g, function(char) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[char];
+      });
+    }
+
+    document.querySelectorAll(".categories a").forEach(function(link) {
+      link.addEventListener("click", function(event) {
+        event.preventDefault();
+        input.placeholder = "Search " + this.dataset.category + "...";
+        input.focus();
+      });
+    });
+  </script>
+
+</body>
+  </html>
+  
