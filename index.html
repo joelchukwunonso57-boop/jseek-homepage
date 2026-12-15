@@ -4,139 +4,632 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="JSEEK - Your Home of Credible Results">
-<title>JSEEK - Your Home of Credible Results</title>
+<meta name="theme-color" content="#E3F2FD">
+<meta name="description" content="JAYSEEK - Your Home Of Credible Results">
+<title>JAYSEEK - Your Home Of Credible Results</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#87CEEB;color:#173b50;min-height:100vh}
-header{text-align:center;padding:55px 15px 20px}
-.logo{font-size:55px;font-weight:800;color:white;letter-spacing:2px}
-.tagline{font-size:17px;margin-top:12px}
-.search-area{max-width:720px;margin:30px auto 15px;padding:0 18px}
-.search-box{display:flex;background:white;border-radius:35px;padding:7px}
-.search-box input{flex:1;min-width:0;border:none;outline:none;padding:14px 17px;font-size:16px}
-.search-box button{border:none;background:#1675a5;color:white;padding:0 25px;border-radius:30px;font-size:15px}
-.categories{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin:25px 10px 40px}
-.categories button{border:0;background:none;color:#173b50;font-weight:bold;font-size:16px;cursor:pointer}
-.categories button.active{color:white;text-decoration:underline}
-main{max-width:1100px;margin:auto;padding:0 20px 50px}
-.section{background:rgba(255,255,255,.94);border-radius:14px;padding:23px;margin-bottom:25px;min-height:130px}
-.section h2{font-size:22px;margin-bottom:18px;color:#145477}
-.empty{color:#687b87;font-size:14px}
-.result{padding:14px 0;border-bottom:1px solid #ddd}
-.result a{color:#1269a0;font-size:18px;text-decoration:none;font-weight:bold}
-.result .url{color:#26764d;font-size:13px;margin:5px 0}
-.result p{font-size:14px;line-height:1.5}
-.status{font-size:14px;color:#526d7c;margin-bottom:12px}
-footer{text-align:center;padding:25px;font-size:13px}
-@media(max-width:500px){.logo{font-size:45px}.categories{gap:20px}.search-box button{padding:0 17px}}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --sky: #E3F2FD;
+  --navy: #0A1E5C;
+  --blue: #1745A5;
+  --white: #ffffff;
+  --text: #10234d;
+  --muted: #64748b;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--sky);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 85px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 16px;
+  background: var(--sky);
+}
+
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icon-button {
+  border: none;
+  background: transparent;
+  color: var(--navy);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--navy);
+  font-weight: 900;
+  font-size: 21px;
+  letter-spacing: .5px;
+}
+
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  border: 3px solid var(--navy);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  position: relative;
+}
+
+.brand-mark:after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 3px;
+  background: var(--navy);
+  right: -10px;
+  bottom: -4px;
+  transform: rotate(48deg);
+  border-radius: 4px;
+}
+
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 12px 16px 30px;
+}
+
+.hero {
+  text-align: center;
+  padding: 28px 5px 22px;
+}
+
+.hero h1 {
+  color: var(--navy);
+  font-size: 27px;
+  line-height: 1.25;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #405477;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #c4d8f2;
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: 0 5px 18px rgba(10,30,92,.08);
+}
+
+.search-box input {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 13px 10px;
+  font-size: 15px;
+  background: transparent;
+}
+
+.search-box button {
+  background: var(--navy);
+  color: white;
+  border: none;
+  padding: 12px 17px;
+  border-radius: 11px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.search-tools {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 17px 0 22px;
+}
+
+.search-tools button {
+  border: 1px solid #b6cbea;
+  background: white;
+  color: var(--navy);
+  padding: 9px 16px;
+  border-radius: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.search-tools button.active {
+  background: var(--navy);
+  color: white;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0 27px;
+}
+
+.feature {
+  background: var(--navy);
+  color: white;
+  padding: 19px 14px;
+  border-radius: 17px;
+  min-height: 112px;
+  cursor: pointer;
+  border: none;
+  text-align: left;
+}
+
+.feature .symbol {
+  font-size: 25px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.feature strong {
+  font-size: 16px;
+}
+
+.feature p {
+  font-size: 12px;
+  opacity: .8;
+  margin-top: 6px;
+}
+
+.section {
+  margin-top: 27px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+  color: var(--navy);
+}
+
+.section-heading span {
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.news-card, .video-card, .trending-card {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 11px;
+  box-shadow: 0 3px 12px rgba(10,30,92,.05);
+}
+
+.news-card small, .video-card small {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.news-card h3, .video-card h3 {
+  font-size: 15px;
+  margin: 7px 0;
+  color: var(--navy);
+}
+
+.news-card p, .video-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.video-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.video-thumb {
+  width: 75px;
+  height: 65px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #1745A5, #0A1E5C);
+  color: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.trending-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.trending-card {
+  padding: 11px 14px;
+  margin: 0;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.notice {
+  display: none;
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 15px;
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 11px 5px calc(11px + env(safe-area-inset-bottom));
+  box-shadow: 0 -3px 15px rgba(10,30,92,.09);
+}
+
+.bottom-nav button {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.bottom-nav button span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+.bottom-nav button.active {
+  color: var(--navy);
+  font-weight: bold;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0,0,0,.48);
+}
+
+.overlay.show {
+  display: block;
+}
+
+.drawer {
+  width: min(82%, 320px);
+  height: 100%;
+  background: var(--navy);
+  color: white;
+  padding: 24px 17px;
+  overflow-y: auto;
+  animation: slideIn .25s ease;
+  position: relative;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.drawer-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.drawer .brand {
+  color: white;
+}
+
+.drawer .brand-mark {
+  border-color: white;
+}
+
+.drawer .brand-mark:after {
+  background: white;
+}
+
+.drawer-tagline {
+  font-size: 11px;
+  color: #d5e4ff;
+  margin-top: 5px;
+}
+
+.drawer nav button {
+  width: 100%;
+  padding: 15px 10px;
+  text-align: left;
+  color: white;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  background: transparent;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.drawer nav button span {
+  display: inline-block;
+  width: 30px;
+}
+
+.drawer-footer {
+  margin-top: 35px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #c4d5f6;
+}
+
+.close-menu {
+  position: absolute;
+  right: 16px;
+  top: 18px;
+  color: white;
+  background: transparent;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+@media (min-width: 650px) {
+  main { padding-top: 25px; }
+  .hero h1 { font-size: 36px; }
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+  }
+  .news-card { margin: 0; }
+}
 </style>
 </head>
 
 <body>
+
 <header>
-<div class="logo">JSEEK</div>
-<p class="tagline">Your Home of Credible Results</p>
+  <div class="header-left">
+    <button class="icon-button" onclick="openMenu()" aria-label="Open menu">☰</button>
+    <div class="brand">
+      <div class="brand-mark">JS</div>
+      JAYSEEK
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="icon-button" onclick="showMessage('Notifications will appear here.')" aria-label="Notifications">♧</button>
+    <button class="icon-button" onclick="showMessage('Your profile will appear here.')" aria-label="Profile">◉</button>
+  </div>
 </header>
 
-<div class="search-area">
-<form class="search-box" id="searchForm">
-<input type="search" id="searchInput" placeholder="Search the web..." required>
-<button type="submit" id="searchButton">Search</button>
-</form>
-</div>
-
-<nav class="categories">
-<button class="active" data-category="Web">Web</button>
-<button data-category="Images">Images</button>
-<button data-category="News">News</button>
-<button data-category="Videos">Videos</button>
-</nav>
-
 <main>
-<section class="section">
-<h2>Trending News</h2>
-<p class="empty">Trending news feeds will be connected in a later development stage.</p>
-</section>
+  <section class="hero">
+    <h1>YOUR HOME OF<br>CREDIBLE RESULTS.</h1>
+    <p>Search anything — news, videos, music, jobs, and more.</p>
+  </section>
 
-<section class="section">
-<h2>Trending Videos</h2>
-<p class="empty">Trending video feeds will be connected in a later development stage.</p>
-</section>
+  <form class="search-box" id="searchForm">
+    <input id="searchInput" type="search" placeholder="Search anything..." aria-label="Search anything">
+    <button type="submit">⌕ Search</button>
+  </form>
 
-<section class="section" id="results">
-<h2>Search Results</h2>
-<p class="empty">Enter a search to explore JSEEK.</p>
-</section>
+  <div class="search-tools">
+    <button class="active" onclick="selectTab(this,'Web')">Web</button>
+    <button onclick="selectTab(this,'Images')">Images</button>
+    <button onclick="selectTab(this,'News')">News</button>
+    <button onclick="selectTab(this,'Videos')">Videos</button>
+  </div>
+
+  <div id="notice" class="notice"></div>
+
+  <div class="feature-grid">
+    <button class="feature" onclick="showMessage('JAYSEEK AI Mode is part of the next development stage.')">
+      <span class="symbol">✦</span>
+      <strong>AI Mode</strong>
+      <p>Explore ideas with AI</p>
+    </button>
+    <button class="feature" onclick="voiceSearch()">
+      <span class="symbol">🎙</span>
+      <strong>Voice Search</strong>
+      <p>Speak your search</p>
+    </button>
+  </div>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>Trending News</h2>
+      <span>EXPLORE</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card">
+        <small>NEWS</small>
+        <h3>Discover important stories</h3>
+        <p>News results and trusted sources will appear here when connected.</p>
+      </article>
+      <article class="news-card">
+        <small>WORLD</small>
+        <h3>Explore what is happening</h3>
+        <p>Stay informed with stories from around the world.</p>
+      </article>
+      <article class="news-card">
+        <small>TECHNOLOGY</small>
+        <h3>Technology and innovation</h3>
+        <p>Discover developments shaping the future.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>Videos</h2>
+      <span>WATCH</span>
+    </div>
+    <article class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <small>FEATURED VIDEO</small>
+        <h3>Explore videos on JAYSEEK</h3>
+        <p>Video discovery will be connected in a later development stage.</p>
+      </div>
+    </article>
+    <article class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <small>DISCOVER</small>
+        <h3>Find videos that matter</h3>
+        <p>More video categories are coming.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>Trending Now</h2>
+      <span>POPULAR</span>
+    </div>
+    <div class="trending-list">
+      <div class="trending-card">Technology</div>
+      <div class="trending-card">Education</div>
+      <div class="trending-card">Business</div>
+      <div class="trending-card">Science</div>
+      <div class="trending-card">Entertainment</div>
+    </div>
+  </section>
 </main>
 
-<footer>© 2026 JSEEK. Your Home of Credible Results.</footer>
+<div class="bottom-nav">
+  <button class="active" onclick="showMessage('You are on Home.')"><span>⌂</span>Home</button>
+  <button onclick="showMessage('Explore will be available here.')"><span>◎</span>Explore</button>
+  <button onclick="showMessage('Your saved results will appear here.')"><span>☆</span>Saved</button>
+  <button onclick="showMessage('Your profile will appear here.')"><span>◉</span>Profile</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeMenu(event)">
+  <aside class="drawer" onclick="event.stopPropagation()">
+    <button class="close-menu" onclick="closeMenu()">×</button>
+    <div class="drawer-top">
+      <div class="brand-mark">JS</div>
+      <div>
+        <div class="brand">JAYSEEK</div>
+        <div class="drawer-tagline">Your Home Of Credible Results</div>
+      </div>
+    </div>
+    <nav>
+      <button onclick="menuPage('Home')"><span>⌂</span>Home</button>
+      <button onclick="menuPage('Saved Results')"><span>☆</span>Saved Results</button>
+      <button onclick="menuPage('Search History')"><span>◷</span>Search History</button>
+      <button onclick="menuPage('Trending')"><span>↗</span>Trending</button>
+      <button onclick="menuPage('AI Mode')"><span>✦</span>AI Mode</button>
+      <button onclick="menuPage('Settings')"><span>⚙</span>Settings</button>
+      <button onclick="menuPage('About JAYSEEK')"><span>ⓘ</span>About JAYSEEK</button>
+      <button onclick="menuPage('Contact Us')"><span>✉</span>Contact Us</button>
+    </nav>
+    <div class="drawer-footer">
+      Version 1.0.0<br>
+      © 2026 JaySeek Technology Ltd.
+    </div>
+  </aside>
+</div>
 
 <script>
-const API = "https://jseek-search-api-eb46.joelchukwunonso57.workers.dev";
-const form = document.getElementById("searchForm");
-const input = document.getElementById("searchInput");
-const results = document.getElementById("results");
-const searchButton = document.getElementById("searchButton");
-let category = "Web";
-
-function safeText(value) {
-  return String(value || "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-  })[c]);
+function openMenu() {
+  document.getElementById('overlay').classList.add('show');
 }
 
-document.querySelectorAll(".categories button").forEach(button => {
-  button.addEventListener("click", () => {
-    category = button.dataset.category;
-    document.querySelectorAll(".categories button").forEach(b => b.classList.remove("active"));
-    button.classList.add("active");
-    input.placeholder = "Search " + category.toLowerCase() + "...";
-  });
-});
-
-form.addEventListener("submit", async event => {
-  event.preventDefault();
-  const query = input.value.trim();
-  if (!query) return;
-
-  results.innerHTML = "<h2>Search Results</h2><p class='status'>Searching JSEEK...</p>";
-  searchButton.disabled = true;
-
-  try {
-    if (category !== "Web") {
-      results.innerHTML = "<h2>Search Results</h2><p class='empty'>" + category + " search is coming in a later development stage. Web search is currently available.</p>";
-      return;
-    }
-
-    const response = await fetch(API + "/search?q=" + encodeURIComponent(query));
-    if (!response.ok) throw new Error("Search request failed");
-
-    const data = await response.json();
-
-    let html = "<h2>Search Results</h2>";
-    html += "<p class='status'>" + data.totalResults + " results found in the JSEEK index.</p>";
-
-    if (!data.results || data.results.length === 0) {
-      html += "<p class='empty'>No indexed webpages found for this search yet.</p>";
-    } else {
-      data.results.forEach(item => {
-        html += "<div class='result'>";
-        html += "<a href='" + safeText(item.url) + "' target='_blank' rel='noopener noreferrer'>" + safeText(item.title) + "</a>";
-        html += "<div class='url'>" + safeText(item.url) + "</div>";
-        html += "<p>" + safeText(item.description || item.snippet) + "</p>";
-        html += "</div>";
-      });
-    }
-
-    results.innerHTML = html;
-  } catch (error) {
-    results.innerHTML = "<h2>Search Results</h2><p class='empty'>JSEEK could not complete the search. Please try again.</p>";
-  } finally {
-    searchButton.disabled = false;
+function closeMenu(event) {
+  if (!event || event.target.id === 'overlay') {
+    document.getElementById('overlay').classList.remove('show');
   }
+}
+
+function showMessage(message) {
+  const notice = document.getElementById('notice');
+  notice.textContent = message;
+  notice.style.display = 'block';
+  notice.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+
+function menuPage(page) {
+  closeMenu();
+  showMessage(page + ' section selected. This section will be developed next.');
+}
+
+function selectTab(button, tab) {
+  document.querySelectorAll('.search-tools button').forEach(item => {
+    item.classList.remove('active');
+  });
+  button.classList.add('active');
+  showMessage(tab + ' search selected. Search services will be connected in the next development stage.');
+}
+
+document.getElementById('searchForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  const query = document.getElementById('searchInput').value.trim();
+  if (!query) {
+    showMessage('Please enter something to search.');
+    return;
+  }
+  showMessage('Your search for "' + query + '" is ready. Live search results will be connected in the next development stage.');
 });
+
+function voiceSearch() {
+  const notice = document.getElementById('notice');
+  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    showMessage('Voice search is not supported by this browser yet.');
+    return;
+  }
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const recognition = new Recognition();
+  recognition.lang = 'en-NG';
+  recognition.onresult = function(event) {
+    document.getElementById('searchInput').value = event.results[0][0].transcript;
+    showMessage('Voice captured. Tap Search to continue.');
+  };
+  recognition.onerror = function() {
+    showMessage('Voice search could not start. Please try again.');
+  };
+  recognition.start();
+}
 </script>
+
 </body>
-</html>
+      </html>
+        
