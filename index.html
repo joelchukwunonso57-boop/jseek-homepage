@@ -1,364 +1,233 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#E3F2FD">
-<meta name="description" content="JAYSEEK - Your Home Of Credible Results">
-<title>JAYSEEK - Your Home Of Credible Results</title>
-
+<meta name="theme-color" content="#dceeff">
+<meta name="description" content="JAYSEEK — Your Home Of Credible Results">
+<title>JAYSEEK — Your Home Of Credible Results</title>
 <style>
-:root {
-  --bg:#E3F2FD;
-  --navy:#0A1E5C;
-  --blue:#1745A5;
-  --card:#FFFFFF;
-  --text:#10234D;
-  --muted:#65738B;
-  --line:#D5E2F1;
+:root{
+  --ink:#071b55;--blue:#0878df;--blue2:#20a8e9;--pale:#eaf5ff;
+  --white:#fff;--muted:#53627d;--navy:#06245f;--deep:#031b50;
+  --line:#dce8f7;--shadow:0 8px 24px rgba(18,92,170,.14);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  transition:.25s;
-}
-body.dark{
-  --bg:#071638;
-  --navy:#102B70;
-  --blue:#244EA9;
-  --card:#102653;
-  --text:#F1F6FF;
-  --muted:#B3C2DF;
-  --line:#29416C;
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);
+ background:linear-gradient(155deg,#dceeff 0%,#f8fbff 47%,#dcecff 100%);min-height:100vh}
 button,input{font:inherit}
 button{cursor:pointer}
-header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:15px 5%;background:var(--card);
-  border-bottom:1px solid var(--line);
-}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{
-  width:43px;height:43px;border:3px solid var(--navy);
-  border-radius:50%;display:grid;place-items:center;
-  font-size:17px;font-weight:900;color:var(--navy);
-  position:relative;
-}
-.logo:after{
-  content:"";position:absolute;width:14px;height:4px;
-  background:var(--navy);right:-10px;bottom:0;
-  transform:rotate(48deg);border-radius:5px;
-}
-.brand-name{font-size:22px;font-weight:900;color:var(--navy)}
-.header-actions{display:flex;gap:10px}
-.icon-btn{
-  width:39px;height:39px;border:0;border-radius:50%;
-  background:var(--bg);color:var(--navy);font-size:18px;
-}
-main{max-width:1050px;margin:auto;padding:30px 18px 100px}
-.hero{text-align:center;padding:40px 10px 28px}
-.eyebrow{font-size:12px;letter-spacing:3px;font-weight:bold;color:var(--blue)}
-h1{font-size:clamp(27px,5vw,43px);color:var(--navy);margin:15px 0}
-.hero p{color:var(--muted);font-size:15px;line-height:1.6}
-.search-box{
-  max-width:750px;margin:28px auto 16px;background:var(--card);
-  border:2px solid var(--line);border-radius:18px;
-  display:flex;align-items:center;padding:7px;gap:5px;
-  box-shadow:0 8px 25px #0A1E5C12;
-}
-.search-box input{
-  flex:1;min-width:0;border:0;outline:0;background:transparent;
-  padding:13px;color:var(--text);font-size:15px;
-}
-.search-box button{
-  border:0;border-radius:12px;padding:13px 18px;
-  background:var(--navy);color:white;font-weight:bold;
-}
-.search-tools{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
-.tool{
-  border:1px solid var(--line);background:var(--card);
-  color:var(--navy);border-radius:30px;padding:10px 17px;
-  font-size:13px;font-weight:bold;
-}
-.tool.active{background:var(--navy);color:white}
-.quick-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:14px;margin:28px 0;
-}
-.quick-card{
-  background:var(--card);border:1px solid var(--line);
-  border-radius:18px;padding:20px;color:var(--text);
-  text-align:left;min-height:115px;
-}
-.quick-card .symbol{font-size:25px;margin-bottom:12px}
-.quick-card strong{display:block;color:var(--navy);margin-bottom:6px}
-.quick-card small{color:var(--muted);line-height:1.5}
-.section{margin-top:34px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.section h2{font-size:19px;color:var(--navy)}
-.section-head button{border:0;background:none;color:var(--blue);font-weight:bold}
-.cards{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:13px;
-}
-.content-card{
-  background:var(--card);border:1px solid var(--line);
-  border-radius:16px;overflow:hidden;
-}
-.thumbnail{
-  height:115px;background:linear-gradient(135deg,#B8DDF7,#547DC1);
-  display:grid;place-items:center;font-size:35px;color:#fff;
-}
-.content-card .details{padding:14px}
-.details strong{font-size:14px;color:var(--text)}
-.details p{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}
-.trending-list{display:flex;flex-wrap:wrap;gap:10px}
-.trending-list span{
-  background:var(--card);border:1px solid var(--line);
-  padding:10px 15px;border-radius:25px;color:var(--text);font-size:13px;
-}
-#message{
-  display:none;background:var(--navy);color:white;
-  padding:14px;border-radius:12px;margin:18px auto;
-  max-width:700px;text-align:center;font-size:13px;
-}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-.bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;
-  background:var(--card);border-top:1px solid var(--line);
-  display:flex;justify-content:space-around;padding:12px 5px;
-  z-index:5;
-}
-.bottom-nav button{
-  border:0;background:none;color:var(--muted);
-  font-size:12px;display:grid;gap:5px;justify-items:center;
-}
-.bottom-nav button span{font-size:20px}
-.bottom-nav button.selected{color:var(--navy);font-weight:bold}
-.drawer-overlay{
-  display:none;position:fixed;inset:0;background:#0008;z-index:10;
-}
-.drawer{
-  position:fixed;top:0;left:-300px;bottom:0;width:280px;
-  background:var(--navy);color:white;z-index:11;
-  padding:25px 18px;transition:.3s;overflow:auto;
-}
-.drawer.open{left:0}
-.drawer-overlay.open{display:block}
-.drawer .brand-name{color:white}
-.drawer .logo{border-color:white;color:white}
-.drawer .logo:after{background:white}
-.drawer-tagline{font-size:11px;color:#D3E1FF;margin:12px 0 25px}
-.drawer button{
-  display:block;width:100%;text-align:left;padding:14px 10px;
-  color:white;background:none;border:0;border-radius:9px;font-size:14px;
-}
-.drawer button:hover{background:#FFFFFF20}
-.drawer-bottom{margin-top:30px;border-top:1px solid #FFFFFF30;padding-top:20px;font-size:11px;color:#D3E1FF;line-height:2}
-@media(max-width:650px){
-  .quick-grid{grid-template-columns:1fr 1fr}
-  .cards{grid-template-columns:1fr 1fr}
-  main{padding-top:15px}
-  .hero{padding-top:30px}
-}
-@media(max-width:390px){
-  .quick-grid,.cards{grid-template-columns:1fr}
-  .brand-name{font-size:19px}
-  .search-box button{padding:12px}
-}
+.app{max-width:520px;min-height:100vh;margin:0 auto;position:relative;overflow:hidden;
+ background:linear-gradient(160deg,#d9ecff 0%,#f7fbff 48%,#d8eaff 78%,#073b8a 100%);
+ box-shadow:0 0 45px rgba(5,37,91,.12);padding-bottom:82px}
+.topbar{height:86px;padding:18px 22px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;cursor:pointer}
+.brand-logo{width:62px;height:54px;flex:none}
+.brand-word{font-size:27px;font-weight:800;letter-spacing:-1.2px;white-space:nowrap;color:#071c5a}
+.brand-word span{color:#1687db}
+.brand-sub{font-size:8px;letter-spacing:4px;font-weight:700;margin:3px 0 0 3px;color:#4c6385;white-space:nowrap}
+.top-actions{display:flex;gap:12px;align-items:center}
+.circle-btn{width:45px;height:45px;border:0;border-radius:50%;background:#fff;color:#071c5a;
+ box-shadow:0 5px 14px rgba(23,76,143,.12);font-size:21px;display:grid;place-items:center}
+.avatar{width:48px;height:48px;border-radius:50%;border:3px solid white;background:linear-gradient(145deg,#d8edff,#8eb6e9);
+ display:grid;place-items:center;color:#153d77;font-size:22px;box-shadow:0 4px 12px #123c7720}
+.hero{padding:20px 25px 12px;position:relative;min-height:270px}
+.hero h1{font-size:clamp(35px,8vw,43px);line-height:1.12;letter-spacing:-1.2px;margin:0 0 14px;
+ font-weight:900;color:#071b55;position:relative;z-index:1}
+.hero h1 .blue{color:#0877df}
+.hero p{font-size:17px;line-height:1.45;margin:0;color:#101d38;max-width:320px;position:relative;z-index:1}
+.shield{position:absolute;width:145px;height:165px;right:13px;top:86px;opacity:.8;filter:drop-shadow(0 8px 12px #3985ce33)}
+.search-wrap{margin:9px 20px 18px;padding:5px;border-radius:40px;background:rgba(255,255,255,.94);
+ border:2px solid #c6eaff;box-shadow:0 0 0 5px rgba(69,177,237,.13),0 8px 22px rgba(0,107,209,.22);
+ display:flex;align-items:center;gap:5px;height:68px;position:relative;z-index:2}
+.search-symbol{font-size:25px;margin-left:14px;color:#071b55}
+.search-wrap input{border:0;outline:0;background:transparent;min-width:0;flex:1;padding:10px 4px;color:#15264b;font-size:16px}
+.search-wrap input::placeholder{color:#718096}
+.mic{border:0;background:transparent;color:#071b55;font-size:23px;width:42px;height:48px}
+.search-submit{width:50px;height:50px;border:0;border-radius:50%;background:#092b76;color:#fff;font-size:23px;display:grid;place-items:center;box-shadow:0 4px 9px #0a347c33}
+.topics{display:flex;gap:9px;overflow-x:auto;padding:0 21px 8px;scrollbar-width:none}
+.topics::-webkit-scrollbar{display:none}
+.topic{flex:none;border:1px solid #d9e4f1;background:rgba(255,255,255,.76);border-radius:30px;padding:11px 16px;color:#13234a;font-weight:700;font-size:14px}
+.topic.active{background:#d9edff;border-color:#c7e2fa}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:11px 20px 0}
+.feature{min-height:153px;border:1px solid #e3edf8;border-radius:17px;background:rgba(255,255,255,.94);
+ padding:14px 14px 12px;box-shadow:0 5px 14px rgba(15,74,135,.08);position:relative;text-align:left;color:var(--ink)}
+.feature-icon{width:66px;height:66px;border-radius:16px;background:linear-gradient(145deg,#dceeff,#f5faff);
+ display:grid;place-items:center;font-size:34px;color:#0878d9;margin-bottom:10px}
+.feature strong{font-size:17px;display:block;margin-bottom:7px;letter-spacing:-.3px}
+.feature p{font-size:13px;line-height:1.35;color:#44536b;margin:0;padding-right:14px}
+.arrow{position:absolute;right:11px;bottom:13px;width:28px;height:28px;border-radius:50%;background:#e8f3ff;
+ display:grid;place-items:center;font-size:23px;color:#12356e}
+.trending{margin-top:20px;padding:17px 20px 18px;background:linear-gradient(165deg,#073d91,#052967 54%,#031c52);
+ color:#fff;border-radius:0;min-height:280px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.section-title h2{font-size:19px;margin:0;font-weight:800;display:flex;align-items:center;gap:8px}
+.section-title h2:before{content:"";width:4px;height:19px;border-radius:4px;background:#36b9ff}
+.see-all{border:0;background:transparent;color:#76c7ff;font-weight:700;font-size:14px}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.story{border-radius:13px;overflow:hidden;background:#fff;color:#071b55;min-width:0;box-shadow:0 4px 10px #00174440}
+.story-image{height:82px;position:relative;overflow:hidden;background:linear-gradient(135deg,#7eb6e8,#164c87)}
+.city-art{background:linear-gradient(180deg,#91c7ef 0%,#d8e9f6 55%,#315f83 56%,#143a64 100%)}
+.city-art:before{content:"";position:absolute;bottom:0;left:8%;width:27%;height:65%;background:linear-gradient(90deg,#315a7b,#b8d5e8,#315a7b);
+ clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.city-art:after{content:"";position:absolute;bottom:0;right:10%;width:35%;height:85%;background:linear-gradient(90deg,#21486c,#a8c8df,#24496b);
+ clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.learn-art{background:linear-gradient(135deg,#d9e8ed,#8aa7b4 48%,#364e5e)}
+.learn-art:before{content:"";position:absolute;left:12%;right:12%;bottom:0;height:50%;background:linear-gradient(135deg,#253e53,#6e8794);border-radius:10px 10px 0 0}
+.learn-art:after{content:"";position:absolute;width:45%;height:38%;left:28%;top:18%;background:#d9e5e8;border-radius:5px;box-shadow:0 5px 0 #344f65}
+.story-tag{position:absolute;left:10px;bottom:0;background:#fff;padding:5px 10px;border-radius:7px 7px 0 0;font-size:11px;font-weight:800}
+.story-copy{padding:10px 11px 11px}
+.story-copy h3{font-size:14px;line-height:1.25;margin:0 0 7px;font-weight:800}
+.story-meta{font-size:10px;color:#65758c}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);
+ height:76px;background:#06245f;color:#a9c8ef;display:flex;justify-content:space-around;align-items:center;
+ z-index:5;padding:5px 8px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #00174425}
+.nav-item{width:25%;height:65px;border:0;background:transparent;color:#a9c8ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px}
+.nav-item .nav-icon{font-size:24px;line-height:1}
+.nav-item.active{color:#fff}
+.nav-item.active .nav-icon{background:#1765bc;border-radius:22px;padding:7px 27px;margin-top:-5px}
+.overlay{position:fixed;inset:0;background:rgba(0,10,32,.62);z-index:10;display:none}
+.overlay.show{display:block}
+.drawer{position:fixed;top:0;bottom:0;left:50%;width:min(300px,82vw);transform:translateX(-170%);
+ background:linear-gradient(165deg,#031b4b,#05275f 70%,#063b88);z-index:11;color:white;padding:28px 16px 22px;
+ transition:transform .28s ease;box-shadow:10px 0 30px #00102c55;display:flex;flex-direction:column}
+.drawer.show{transform:translateX(-86%)}
+.drawer-brand{display:flex;align-items:center;gap:8px;padding:0 7px 25px;border-bottom:1px solid #ffffff20}
+.drawer-brand .brand-word{color:white;font-size:25px}
+.drawer-brand .brand-sub{color:#a9d8ff}
+.drawer-links{padding-top:19px;display:grid;gap:5px}
+.drawer-link{height:49px;border:0;border-radius:11px;background:transparent;color:#eaf4ff;text-align:left;
+ padding:0 14px;font-size:16px;display:flex;align-items:center;gap:15px}
+.drawer-link .ico{width:20px;font-size:20px;color:#a9d1ff;text-align:center}
+.drawer-link.current{background:#0873dc;color:#fff;box-shadow:0 5px 14px #001c4d55}
+.drawer-link.current .ico{color:white}
+.drawer-bottom{margin-top:auto;padding:22px 10px 3px;border-top:1px solid #ffffff1c;color:#9dbce5;font-size:12px;letter-spacing:1px}
+.notice{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#06245f;color:white;
+ border-radius:12px;padding:12px 17px;font-size:13px;z-index:20;display:none;max-width:90%;box-shadow:var(--shadow)}
+@media(min-width:700px){.app{margin:22px auto;border-radius:28px;min-height:calc(100vh - 44px)}.bottom-nav{bottom:22px;border-radius:0 0 28px 28px}.drawer{top:22px;bottom:22px;border-radius:20px 0 0 20px}}
+@media(max-width:370px){.brand-word{font-size:23px}.brand-logo{width:53px}.hero{padding-left:20px}.hero h1{font-size:34px}.feature{padding:11px}.feature strong{font-size:15px}.feature p{font-size:12px}}
 </style>
 </head>
-
 <body>
-<header>
-  <div class="brand">
-    <button class="icon-btn" onclick="openMenu()">☰</button>
-    <div class="logo">JS</div>
-    <div class="brand-name">JAYSEEK</div>
+<div class="app">
+<header class="topbar">
+  <div class="brand" onclick="toggleDrawer()" aria-label="Open menu">
+    <svg class="brand-logo" viewBox="0 0 100 86" role="img" aria-label="JAYSEEK symbol">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16b7f0"/><stop offset=".55" stop-color="#0878d5"/><stop offset="1" stop-color="#061b59"/></linearGradient></defs>
+      <path d="M13 43C13 20 34 6 57 8c14 1 24 8 29 19" fill="none" stroke="url(#lg)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M17 48c3 18 19 28 35 25 13-2 23-12 26-24" fill="none" stroke="#09286d" stroke-width="9" stroke-linecap="round"/>
+      <path d="M21 59c13 4 25-2 32-13" fill="none" stroke="#16a9e8" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="62" cy="30" r="16" fill="none" stroke="#087fd6" stroke-width="6"/>
+      <circle cx="62" cy="30" r="6" fill="#0b2c70"/>
+      <path d="M73 42l13 13" stroke="#09286d" stroke-width="7" stroke-linecap="round"/>
+      <path d="M11 69l24 5-14 10-17-3z" fill="#071c5a"/>
+      <circle cx="83" cy="13" r="2.5" fill="#1bb9ed"/>
+    </svg>
+    <div><div class="brand-word">Jay<span>Seek</span></div><div class="brand-sub">T E C H N O L O G Y&nbsp; L T D</div></div>
   </div>
-  <div class="header-actions">
-    <button class="icon-btn" onclick="showMessage('Notifications will be available soon.')">♧</button>
-    <button class="icon-btn" onclick="showMessage('Your profile will be available soon.')">●</button>
+  <div class="top-actions">
+    <button class="circle-btn" aria-label="Notifications" onclick="notify('Notifications will appear here.')">♟</button>
+    <button class="avatar" aria-label="Profile" onclick="notify('Your profile will be available here.')">♙</button>
   </div>
 </header>
 
-<div class="drawer-overlay" id="overlay" onclick="closeMenu()"></div>
-<aside class="drawer" id="drawer">
-  <div class="brand">
-    <div class="logo">JS</div>
-    <div class="brand-name">JAYSEEK</div>
+<section class="hero">
+  <svg class="shield" viewBox="0 0 160 180" aria-hidden="true">
+    <defs><linearGradient id="shieldFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#69a8e8"/></linearGradient></defs>
+    <path d="M80 12L137 38v45c0 39-24 66-57 84C47 149 23 122 23 83V38z" fill="#9cc9f2" opacity=".25"/>
+    <path d="M80 20L128 43v39c0 32-19 56-48 72-29-16-48-40-48-72V43z" fill="url(#shieldFill)" stroke="#8bbce9" stroke-width="5"/>
+    <path d="M80 34L115 51v31c0 24-13 42-35 56-22-14-35-32-35-56V51z" fill="#7eb4e9" opacity=".35"/>
+    <path d="M57 85l16 16 31-35" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h1>YOUR HOME OF<br><span class="blue">CREDIBLE</span><br>RESULTS.</h1>
+  <p>Search anything, learn anything,<br>find anything you can trust.</p>
+</section>
+
+<div class="search-wrap">
+  <span class="search-symbol">⌕</span>
+  <input id="query" type="search" placeholder="Search anything..." aria-label="Search anything">
+  <button class="mic" onclick="voiceSearch()" aria-label="Voice search">♩</button>
+  <button class="search-submit" onclick="search()" aria-label="Search">⌕</button>
+</div>
+
+<div class="topics">
+  <button class="topic active" onclick="topic(this,'Trending')">♨ &nbsp;Trending</button>
+  <button class="topic" onclick="topic(this,'Tech News')">Tech News</button>
+  <button class="topic" onclick="topic(this,'How to')">How to...</button>
+  <button class="topic" onclick="topic(this,'Jobs')">Jobs</button>
+</div>
+
+<section class="feature-grid">
+  <button class="feature" onclick="notify('JAYSEEK AI Mode is coming soon.')">
+    <div class="feature-icon">✦</div><strong>AI Mode</strong><p>Ask, explore &amp; get<br>smart answers.</p><span class="arrow">›</span>
+  </button>
+  <button class="feature" onclick="voiceSearch()">
+    <div class="feature-icon">🎙</div><strong>Voice Search</strong><p>Speak it. Find it<br>instantly.</p><span class="arrow">›</span>
+  </button>
+  <button class="feature" onclick="notify('Live trending news will be connected soon.')">
+    <div class="feature-icon">📊</div><strong>Trending News</strong><p>Top stories you<br>can trust.</p><span class="arrow">›</span>
+  </button>
+  <button class="feature" onclick="notify('Video feeds will be connected soon.')">
+    <div class="feature-icon">▶️</div><strong>Videos</strong><p>Watch, learn &amp;<br>be inspired.</p><span class="arrow">›</span>
+  </button>
+</section>
+
+<section class="trending">
+  <div class="section-title"><h2>Trending Now</h2><button class="see-all" onclick="notify('More trending stories will appear here.')">See All →</button></div>
+  <div class="story-grid">
+    <article class="story"><div class="story-image city-art"><span class="story-tag">TECH</span></div>
+      <div class="story-copy"><h3>AI in 2026: What it means for you</h3><div class="story-meta">◷ 2h ago · 4 min read</div></div></article>
+    <article class="story"><div class="story-image learn-art"><span class="story-tag">LEARN</span></div>
+      <div class="story-copy"><h3>5 Free Skills to Boost Your Career</h3><div class="story-meta">◷ 5h ago · 3 min read</div></div></article>
   </div>
-  <div class="drawer-tagline">Your Home Of Credible Results</div>
-  <button onclick="goHome()">⌂ &nbsp; Home</button>
-  <button onclick="showMessage('Saved results will be available soon.')">♡ &nbsp; Saved Results</button>
-  <button onclick="showMessage('Your search activities will appear here.')">◷ &nbsp; Search History</button>
-  <button onclick="showMessage('Explore what is trending on JAYSEEK.')">↗ &nbsp; Trending</button>
-  <button onclick="showMessage('JAYSEEK AI is coming soon.')">✦ &nbsp; AI Mode</button>
-  <button onclick="toggleTheme()">◐ &nbsp; Appearance</button>
-  <button onclick="showMessage('Settings will be available soon.')">⚙ &nbsp; Settings</button>
-  <button onclick="showMessage('JAYSEEK — Your Home Of Credible Results.')">ⓘ &nbsp; About JAYSEEK</button>
-  <button onclick="showMessage('Contact information will be available soon.')">✉ &nbsp; Contact Us</button>
-  <div class="drawer-bottom">
-    Version 1.0.0<br>
-    © 2026 JaySeek Technology Ltd.
-  </div>
-</aside>
-
-<main>
-  <section class="hero">
-    <div class="eyebrow">WELCOME TO JAYSEEK</div>
-    <h1>YOUR HOME OF<br> CREDIBLE RESULTS.</h1>
-    <p>Search anything — news, videos, music, jobs, and more.</p>
-
-    <div class="search-box">
-      <input id="searchInput" type="search" placeholder="Search anything...">
-      <button onclick="searchNow()">Search</button>
-    </div>
-
-    <div class="search-tools">
-      <button class="tool active" onclick="setTab(this,'Web')">Web</button>
-      <button class="tool" onclick="setTab(this,'Images')">Images</button>
-      <button class="tool" onclick="setTab(this,'News')">News</button>
-      <button class="tool" onclick="setTab(this,'Videos')">Videos</button>
-    </div>
-    <div id="message"></div>
-  </section>
-
-  <section class="quick-grid">
-    <button class="quick-card" onclick="showMessage('JAYSEEK AI Mode is coming soon.')">
-      <div class="symbol">✦</div>
-      <strong>AI Mode</strong>
-      <small>Explore a smarter way to find answers.</small>
-    </button>
-    <button class="quick-card" onclick="startVoice()">
-      <div class="symbol">🎙</div>
-      <strong>Voice Search</strong>
-      <small>Speak and search with your voice.</small>
-    </button>
-    <button class="quick-card" onclick="showMessage('Your activities will appear here.')">
-      <div class="symbol">◷</div>
-      <strong>Activities</strong>
-      <small>Return to your recent searches.</small>
-    </button>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <h2>Trending News</h2>
-      <button onclick="showMessage('Live news feeds will be connected soon.')">Explore →</button>
-    </div>
-    <div class="cards">
-      <article class="content-card">
-        <div class="thumbnail">🌍</div>
-        <div class="details"><strong>World Updates</strong><p>Discover important stories from around the world.</p></div>
-      </article>
-      <article class="content-card">
-        <div class="thumbnail">💡</div>
-        <div class="details"><strong>Technology</strong><p>Discover new ideas and technology developments.</p></div>
-      </article>
-      <article class="content-card">
-        <div class="thumbnail">🇳🇬</div>
-        <div class="details"><strong>Nigeria Updates</strong><p>Discover news and developments in Nigeria.</p></div>
-      </article>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <h2>Trending Videos</h2>
-      <button onclick="showMessage('Video feeds will be connected soon.')">Explore →</button>
-    </div>
-    <div class="cards">
-      <article class="content-card">
-        <div class="thumbnail">▶</div>
-        <div class="details"><strong>Discover Videos</strong><p>Explore interesting video content.</p></div>
-      </article>
-      <article class="content-card">
-        <div class="thumbnail">🎬</div>
-        <div class="details"><strong>Entertainment</strong><p>Explore entertainment and creative content.</p></div>
-      </article>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>Trending Now</h2></div>
-    <div class="trending-list">
-      <span>#Technology</span><span>#Education</span>
-      <span>#Business</span><span>#Innovation</span>
-      <span>#Nigeria</span>
-    </div>
-  </section>
-</main>
-
-<footer>© 2026 JaySeek Technology Ltd. All rights reserved.</footer>
+</section>
 
 <nav class="bottom-nav">
-  <button class="selected" onclick="goHome()"><span>⌂</span>Home</button>
-  <button onclick="showMessage('Explore JAYSEEK.')"><span>⌕</span>Explore</button>
-  <button onclick="showMessage('Your saved results will appear here.')"><span>♡</span>Saved</button>
-  <button onclick="showMessage('Your profile will be available soon.')"><span>●</span>Profile</button>
+  <button class="nav-item active" onclick="nav(this,'Home')"><span class="nav-icon">⌂</span>Home</button>
+  <button class="nav-item" onclick="nav(this,'Explore')"><span class="nav-icon">⌕</span>Explore</button>
+  <button class="nav-item" onclick="nav(this,'Saved')"><span class="nav-icon">♧</span>Saved</button>
+  <button class="nav-item" onclick="nav(this,'Profile')"><span class="nav-icon">♙</span>Profile</button>
 </nav>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-brand">
+    <svg class="brand-logo" viewBox="0 0 100 86" aria-hidden="true">
+      <path d="M13 43C13 20 34 6 57 8c14 1 24 8 29 19" fill="none" stroke="#13a9ed" stroke-width="8" stroke-linecap="round"/>
+      <path d="M17 48c3 18 19 28 35 25 13-2 23-12 26-24" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+      <path d="M21 59c13 4 25-2 32-13" fill="none" stroke="#168fe0" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="62" cy="30" r="16" fill="none" stroke="#13a9ed" stroke-width="6"/><circle cx="62" cy="30" r="6" fill="#fff"/>
+      <path d="M73 42l13 13" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      <path d="M11 69l24 5-14 10-17-3z" fill="#fff"/>
+    </svg>
+    <div><div class="brand-word">Jay<span style="color:#168fe0">Seek</span></div><div class="brand-sub">Y o u r&nbsp; H o m e&nbsp; O f<br>C r e d i b l e&nbsp; R e s u l t s .</div></div>
+  </div>
+  <div class="drawer-links">
+    <button class="drawer-link current" onclick="drawerAction('Home')"><span class="ico">⌂</span>Home</button>
+    <button class="drawer-link" onclick="drawerAction('Saved Results')"><span class="ico">♧</span>Saved Results</button>
+    <button class="drawer-link" onclick="drawerAction('Search History')"><span class="ico">◴</span>Search History</button>
+    <button class="drawer-link" onclick="drawerAction('Trending')"><span class="ico">♨</span>Trending</button>
+    <button class="drawer-link" onclick="drawerAction('AI Mode')"><span class="ico">✦</span>AI Mode</button>
+    <button class="drawer-link" onclick="drawerAction('Settings')"><span class="ico">⚙</span>Settings</button>
+    <button class="drawer-link" onclick="drawerAction('About JaySeek')"><span class="ico">ⓘ</span>About JaySeek</button>
+    <button class="drawer-link" onclick="drawerAction('Contact Us')"><span class="ico">✉</span>Contact Us</button>
+  </div>
+  <div class="drawer-bottom">v1.0.0</div>
+</aside>
+<div class="notice" id="notice"></div>
 
 <script>
-let activeTab='Web';
-
-function showMessage(message){
-  const box=document.getElementById('message');
-  box.textContent=message;
-  box.style.display='block';
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function openMenu(){
-  document.getElementById('drawer').classList.add('open');
-  document.getElementById('overlay').classList.add('open');
-}
-function closeMenu(){
-  document.getElementById('drawer').classList.remove('open');
-  document.getElementById('overlay').classList.remove('open');
-}
-function goHome(){
-  closeMenu();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function toggleTheme(){
-  document.body.classList.toggle('dark');
-  showMessage(document.body.classList.contains('dark')?'Dark mode enabled.':'Light mode enabled.');
-  closeMenu();
-}
-function setTab(button,tab){
-  activeTab=tab;
-  document.querySelectorAll('.tool').forEach(b=>b.classList.remove('active'));
-  button.classList.add('active');
-  showMessage(tab+' search selected. Search services will be connected soon.');
-}
-function searchNow(){
-  const query=document.getElementById('searchInput').value.trim();
-  if(!query){showMessage('Please enter something to search.');return;}
-  showMessage('You searched for: '+query+' ('+activeTab+'). Live search results will be connected in the next development stage.');
-}
-function startVoice(){
-  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SpeechRecognition){
-    showMessage('Voice recognition is not supported in this browser. Try Chrome.');
-    return;
-  }
-  const recognition=new SpeechRecognition();
-  recognition.lang='en-NG';
-  recognition.onresult=function(event){
-    document.getElementById('searchInput').value=event.results[0][0].transcript;
-    showMessage('Your voice has been added to the search box. Tap Search to continue.');
-  };
-  recognition.onerror=function(){showMessage('Voice search could not start. Please try again.');};
-  recognition.start();
-}
-document.getElementById('searchInput').addEventListener('keydown',function(e){
-  if(e.key==='Enter')searchNow();
-});
+function toggleDrawer(){document.getElementById('drawer').classList.toggle('show');document.getElementById('overlay').classList.toggle('show')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('show');document.getElementById('overlay').classList.remove('show')}
+function notify(text){const n=document.getElementById('notice');n.textContent=text;n.style.display='block';clearTimeout(window.noticeTimer);window.noticeTimer=setTimeout(()=>n.style.display='none',2600)}
+function topic(btn,name){document.querySelectorAll('.topic').forEach(x=>x.classList.remove('active'));btn.classList.add('active');notify(name+' selected.')}
+function search(){let q=document.getElementById('query').value.trim();if(!q){notify('Type something to search.');return}notify('Search interface ready for: '+q+'. Live results are the next development stage.')}
+document.getElementById('query').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+function voiceSearch(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){notify('Voice input is not supported in this browser. Try Chrome.');return}let r=new SR();r.lang='en-NG';r.onresult=e=>{document.getElementById('query').value=e.results[0][0].transcript;notify('Voice captured. Tap search to continue.')};r.onerror=()=>notify('Could not start voice search. Please try again.');r.start()}
+function nav(btn,name){document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(name!=='Home')notify(name+' will be available in a later update.')}
+function drawerAction(name){closeDrawer();if(name==='Home'){window.scrollTo({top:0,behavior:'smooth'});return}notify(name+' will be available in a later update.')}
 </script>
 </body>
   </html>
-  
