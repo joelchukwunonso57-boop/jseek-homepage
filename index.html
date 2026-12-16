@@ -66,6 +66,9 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
 .drawer{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);display:none}.drawer.open{display:block}.drawer-box{width:min(310px,85vw);height:100%;background:var(--surface);padding:22px;box-shadow:var(--shadow)}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.drawer-links{display:grid;gap:7px}.drawer-links button{padding:13px;border:0;border-radius:11px;text-align:left;background:var(--surface2);color:var(--ink);font-weight:700}
 .notice{display:none;margin:12px auto 0;max-width:850px;padding:11px 14px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:13px}
+.results-box{max-width:850px;margin:18px auto;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--ink);display:none}
+.result-item{padding:14px 0;border-bottom:1px solid var(--line)}.result-item:last-child{border-bottom:0}
+.result-item h4{margin-bottom:6px}.result-item p{color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:7px}.result-item a{color:var(--blue);overflow-wrap:anywhere}
 @media(max-width:950px){.content-grid{grid-template-columns:1fr 1fr}.activity-panel{grid-column:1/-1}.activity-list{grid-template-columns:1fr 1fr;column-gap:20px}.trend-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.topbar{height:62px}.brand{font-size:21px}.page{padding-top:15px}.hero{padding-top:20px}.quick-actions{grid-template-columns:repeat(2,1fr)}.quick:last-child{grid-column:span 2}.content-grid{grid-template-columns:1fr}.activity-panel{grid-column:auto}.activity-list{grid-template-columns:1fr}.trend-grid{grid-template-columns:repeat(2,1fr)}.extra-grid{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:82px 1fr}.thumb{height:70px}.search-wrap{border-radius:15px;padding-left:10px}.search-wrap input{font-size:14px;padding:10px 6px}.search-wrap button{padding:11px 13px}.tab{padding:8px 13px;font-size:12px}.panel{padding:14px}}
 @media(min-width:621px){.bottom-nav{display:none}}
@@ -96,11 +99,11 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
       <button type="submit">Search</button>
     </form>
     <div class="notice" id="notice" role="status"></div>
+    <section class="results-box" id="resultsBox" aria-live="polite"></section>
     <nav class="tabs" aria-label="Search categories">
       <button class="tab active">Web</button><button class="tab">Images</button><button class="tab">News</button><button class="tab">Videos</button>
     </nav>
   </section>
-
   <section class="quick-actions" aria-label="JAYSEEK tools">
     <button class="quick" data-message="AI Mode is ready for connection."><span class="emoji">✦</span>AI Mode<small>Explore with AI</small></button>
     <button class="quick" data-message="Voice Search is ready. Tap the microphone in the search bar."><span class="emoji">🎙</span>Voice Search<small>Speak to search</small></button>
@@ -108,12 +111,10 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
     <button class="quick" data-message="Trending discovery selected."><span class="emoji">↗</span>Trending<small>See what's popular</small></button>
     <button class="quick" data-message="Your activity panel is below."><span class="emoji">◷</span>Activities<small>Your recent activity</small></button>
   </section>
-
   <div class="section-head"><h2>Explore JAYSEEK</h2><a href="#explore">EXPLORE ALL →</a></div>
   <div class="pills" id="explore">
     <button class="pill">Trending</button><button class="pill">Tech News</button><button class="pill">How to</button><button class="pill">Jobs</button><button class="pill">Education</button><button class="pill">Business</button><button class="pill">Science</button><button class="pill">Entertainment</button><button class="pill">Sports</button><button class="pill">World</button>
   </div>
-
   <div class="content-grid">
     <section class="panel">
       <div class="panel-title"><h3>📰 Trending News</h3><span>VIEW ALL →</span></div>
@@ -125,7 +126,6 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
         <article class="story"><div class="thumb rose">🎭</div><div><div class="tag">ENTERTAINMENT</div><h4>Entertainment, culture and people making headlines</h4><p>Entertainment preview · Sample content</p></div></article>
       </div>
     </section>
-
     <section class="panel">
       <div class="panel-title"><h3>▶ Trending Videos</h3><span>VIEW ALL →</span></div>
       <div class="story-list">
@@ -136,7 +136,6 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
         <article class="story"><div class="thumb rose">⚽</div><div><div class="tag">SPORTS</div><h4>Sports highlights and moments to catch up on</h4><p>Video discovery preview · Sample content</p></div></article>
       </div>
     </section>
-
     <section class="panel activity-panel" id="activities">
       <div class="panel-title"><h3>◷ Your Activities</h3><span>HISTORY</span></div>
       <div class="activity-list" id="activityList">
@@ -147,7 +146,6 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
       </div>
     </section>
   </div>
-
   <section class="panel wide-panel">
     <div class="section-head"><h2>🔥 Trending Now</h2><a href="#explore">DISCOVER MORE →</a></div>
     <div class="trend-grid">
@@ -163,7 +161,6 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
       <div class="trend-card"><b>Health & Lifestyle</b><small>Everyday knowledge</small></div>
     </div>
   </section>
-
   <div class="section-head"><h2>More from JAYSEEK</h2><a href="#more">DISCOVER →</a></div>
   <section class="extra-grid" id="more">
     <article class="extra-card">🖼️<strong>Images</strong><p>Discover visual content and image results.</p></article>
@@ -177,7 +174,6 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
   </section>
   <footer class="footer">© 2026 JAYSEEK · Your Home of Credible Results · Discover beyond limits.</footer>
 </main>
-
 <nav class="bottom-nav" aria-label="Main navigation">
   <button class="selected"><b>⌂</b>Home</button><button><b>⌕</b>Explore</button><button><b>☆</b>Saved</button><button><b>◉</b>Profile</button>
 </nav>
@@ -190,12 +186,54 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
   </div>
 </div>
 <script>
-const notice=document.getElementById('notice');
-function showNotice(message){notice.textContent=message;notice.style.display='block';}
-document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('searchInput').value.trim();if(!q){showNotice('Type something in the search bar to begin.');return;}showNotice('Your search for “'+q+'” is ready. Connect the JAYSEEK search API to display real results.');const list=document.getElementById('activityList');const item=document.createElement('div');item.className='activity';item.innerHTML='<span class="dot">⌕</span><div><b></b><small>Just now · Search history</small></div>';item.querySelector('b').textContent=q;list.prepend(item);});
-document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');showNotice(btn.textContent+' search selected. Connect the relevant search service to load live results.');}));
-document.querySelectorAll('.quick').forEach(btn=>btn.addEventListener('click',()=>showNotice(btn.dataset.message)));
-document.getElementById('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('dark');document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?'☀':'☾';});
-const drawer=document.getElementById('drawer');document.getElementById('menuBtn').addEventListener('click',()=>drawer.classList.add('open'));document.getElementById('closeDrawer').addEventListener('click',()=>drawer.classList.remove('open'));drawer.addEventListener('click',e=>{if(e.target===drawer)drawer.classList.remove('open');});
-document.getElementById('micBtn').addEventListener('click',()=>{const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Speech){showNotice('Voice search is not supported by this browser.');return;}const recognition=new Speech();recognition.lang='en-NG';recognition.onresult=e=>{document.getElementById('searchInput').value=e.results[0][0].transcript;};recognition.onerror=()=>showNotice('Voice search could not start. Check microphone permission.');recognition.start();});
-          
+const notice = document.getElementById('notice');
+const searchInput = document.getElementById('searchInput');
+const searchForm = document.getElementById('searchForm');
+const resultsBox = document.getElementById('resultsBox');
+
+function showNotice(message) {
+  notice.textContent = message;
+  notice.style.display = 'block';
+}
+
+searchForm.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const query = searchInput.value.trim();
+
+  if (!query) {
+    showNotice('Please enter something to search.');
+    return;
+  }
+
+  showNotice('JAYSEEK is searching...');
+  resultsBox.style.display = 'block';
+  resultsBox.textContent = 'Searching...';
+
+  const activityList = document.getElementById('activityList');
+  const activity = document.createElement('div');
+  activity.className = 'activity';
+  const dot = document.createElement('span');
+  dot.className = 'dot';
+  dot.textContent = '⌕';
+  const details = document.createElement('div');
+  const searchName = document.createElement('b');
+  searchName.textContent = query;
+  const searchTime = document.createElement('small');
+  searchTime.textContent = 'Just now · Search history';
+  details.append(searchName, searchTime);
+  activity.append(dot, details);
+  activityList.prepend(activity);
+
+  try {
+    const apiUrl =
+      'https://jseek-search-api-eb46.joelchukwunonso57.workers.dev/search?q=' +
+      encodeURIComponent(query);
+
+    const response = await fetch(apiUrl);
+    if (!response.ok) throw new Error('Search request failed');
+
+    const data = await response.json();
+    const results = Array.isArray(data.results) ? data.results : [];
+
+    resultsBox.replaceChildren();
+    const heading = document.c
