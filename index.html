@@ -13,7 +13,9 @@ resultsBox.style.cssText =
 
 notice.after(resultsBox);
 
-document.getElementById('searchForm').addEventListener('submit', async function(e) {
+const searchForm = document.getElementById('searchForm');
+
+searchForm.addEventListener('submit', async function(e) {
   e.preventDefault();
 
   const query = document.getElementById('searchInput').value.trim();
@@ -35,7 +37,7 @@ document.getElementById('searchForm').addEventListener('submit', async function(
     const response = await fetch(apiUrl);
 
     if (!response.ok) {
-      throw new Error('API request failed');
+      throw new Error('Search request failed');
     }
 
     const data = await response.json();
