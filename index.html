@@ -1,90 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e8f5ff">
+<meta name="description" content="JAYSEEK — Your Home of Credible Results">
+<title>JAYSEEK — Your Home of Credible Results</title>
+<style>
+:root{--bg:#eaf6ff;--surface:#fff;--surface2:#dceeff;--ink:#10264a;--muted:#607492;--blue:#1477d4;--blue2:#0b4d9b;--line:#c9def3;--navy:#09234b;--shadow:0 12px 34px rgba(15,65,120,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;transition:.25s}
+body.dark{--bg:#06152e;--surface:#0d2447;--surface2:#122f59;--ink:#edf6ff;--muted:#a9bfdc;--blue:#62b4ff;--blue2:#1c6fbd;--line:#23466f;--navy:#041027;--shadow:0 14px 34px rgba(0,0,0,.24)}
+button,a{font:inherit}button{cursor:pointer}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,58px);border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:25px;letter-spacing:-1px}
+.brand svg{width:38px;height:38px}.brand span{color:var(--blue)}
+.top-actions{display:flex;align-items:center;gap:10px}.icon-btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);width:40px;height:40px;border-radius:13px;font-size:18px}
+.avatar{background:var(--blue);color:white;border:0;border-radius:50%;width:39px;height:39px;font-weight:800}
+.page{max-width:1440px;margin:auto;padding:30px clamp(14px,3vw,42px) 100px}
+.hero{text-align:center;padding:28px 10px 24px}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:900;letter-spacing:3px;margin-bottom:12px}
+h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-bottom:12px}
+.hero p{color:var(--muted);font-size:15px;line-height:1.6}
+.search-wrap{max-width:850px;margin:24px auto 14px;display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:8px 9px 8px 18px;box-shadow:var(--shadow)}
+.search-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px;padding:12px}
+.search-wrap input::placeholder{color:var(--muted)}
+.search-icon{font-size:19px;color:var(--muted)}
+.search-wrap button{border:0;border-radius:13px;padding:12px 19px;background:var(--blue);color:#fff;font-weight:800}
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px auto 22px}
+.tab{border:1px solid var(--line);border-radius:999px;padding:9px 18px;background:var(--surface);color:var(--muted);font-weight:700}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.quick-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1000px;margin:0 auto 28px}
+.quick{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:15px 10px;text-align:center;color:var(--ink);box-shadow:var(--shadow);font-weight:800}
+.quick .emoji{display:block;font-size:24px;margin-bottom:7px}.quick small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:4px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 13px}
+.section-head h2{font-size:20px;letter-spacing:-.4px}.section-head a{font-size:12px;color:var(--blue);font-weight:800;text-decoration:none}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.pill{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700}
+.content-grid{display:grid;grid-template-columns:1.15fr 1.15fr .8fr;gap:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow);min-width:0}
+.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.panel-title h3{font-size:17px}.panel-title span{font-size:11px;color:var(--blue);font-weight:800}
+.story-list{display:grid;gap:12px}
+.story{display:grid;grid-template-columns:94px 1fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.story:last-child{border-bottom:0;padding-bottom:0}
+.thumb{height:76px;border-radius:12px;display:grid;place-items:center;font-size:27px;background:linear-gradient(135deg,#cceaff,#77b8ef);overflow:hidden}
+.thumb.violet{background:linear-gradient(135deg,#e2d8ff,#8d9ff0)}.thumb.gold{background:linear-gradient(135deg,#fff0c4,#f3b96d)}.thumb.green{background:linear-gradient(135deg,#d4f5df,#74cba0)}.thumb.rose{background:linear-gradient(135deg,#ffe0e8,#ed9bb6)}
+.story h4{font-size:13px;line-height:1.35;margin-bottom:6px}.story p{font-size:11px;color:var(--muted);line-height:1.4}
+.story .tag{font-size:10px;color:var(--blue);font-weight:800}
+.activity-list{display:grid;gap:0}
+.activity{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.4}
+.activity:last-child{border-bottom:0}.activity .dot{width:30px;height:30px;border-radius:10px;background:var(--surface2);display:grid;place-items:center;flex:none}
+.activity small{display:block;color:var(--muted);margin-top:4px}
+.wide-panel{margin-top:17px;background:linear-gradient(120deg,#0a2855,#0d4b86);color:#fff;border:0}
+.wide-panel .section-head{margin:0 0 15px}.wide-panel .section-head a{color:#9bd4ff}
+.trend-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+.trend-card{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:15px 12px;min-height:86px}
+.trend-card b{display:block;font-size:13px;margin-bottom:7px}.trend-card small{color:#c5e4ff;font-size:11px}
+.extra-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:16px}
+.extra-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:105px}
+.extra-card strong{display:block;font-size:14px;margin:8px 0 5px}.extra-card p{font-size:11px;color:var(--muted);line-height:1.5}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:35px 0 10px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:var(--surface);border-top:1px solid var(--line);padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bottom-nav button{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700;display:grid;gap:4px;justify-items:center}.bottom-nav b{font-size:19px}.bottom-nav .selected{color:var(--blue)}
+.drawer{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);display:none}.drawer.open{display:block}.drawer-box{width:min(310px,85vw);height:100%;background:var(--surface);padding:22px;box-shadow:var(--shadow)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.drawer-links{display:grid;gap:7px}.drawer-links button{padding:13px;border:0;border-radius:11px;text-align:left;background:var(--surface2);color:var(--ink);font-weight:700}
+.notice{display:none;margin:12px auto 0;max-width:850px;padding:11px 14px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:13px}
+@media(max-width:950px){.content-grid{grid-template-columns:1fr 1fr}.activity-panel{grid-column:1/-1}.activity-list{grid-template-columns:1fr 1fr;column-gap:20px}.trend-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.topbar{height:62px}.brand{font-size:21px}.page{padding-top:15px}.hero{padding-top:20px}.quick-actions{grid-template-columns:repeat(2,1fr)}.quick:last-child{grid-column:span 2}.content-grid{grid-template-columns:1fr}.activity-panel{grid-column:auto}.activity-list{grid-template-columns:1fr}.trend-grid{grid-template-columns:repeat(2,1fr)}.extra-grid{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:82px 1fr}.thumb{height:70px}.search-wrap{border-radius:15px;padding-left:10px}.search-wrap input{font-size:14px;padding:10px 6px}.search-wrap button{padding:11px 13px}.tab{padding:8px 13px;font-size:12px}.panel{padding:14px}}
+@media(min-width:621px){.bottom-nav{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="JAYSEEK home">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="13" stroke="#1477d4" stroke-width="5"/><path d="M30 30L42 42" stroke="#0b4d9b" stroke-width="6" stroke-linecap="round"/><path d="M14 20h12M20 14v12" stroke="#1477d4" stroke-width="2.5" stroke-linecap="round"/></svg>
+    JAY<span>SEEK</span>
+  </a>
+  <div class="top-actions">
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch theme">☾</button>
+    <button class="icon-btn" aria-label="Notifications">♧</button>
+    <button class="avatar" aria-label="Profile">J</button>
+  </div>
+</header>
+<main class="page">
+  <section class="hero">
+    <div class="eyebrow">DISCOVER • EXPLORE • KNOW</div>
+    <h1>YOUR HOME OF<br> CREDIBLE RESULTS</h1>
+    <p>Search anything — news, videos, music, jobs, and more.</p>
+    <form class="search-wrap" id="searchForm">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="What are you looking for today?" aria-label="Search JAYSEEK">
+      <button type="button" id="micBtn" title="Voice search">🎙</button>
+      <button type="submit">Search</button>
+    </form>
+    <div class="notice" id="notice" role="status"></div>
+    <nav class="tabs" aria-label="Search categories">
+      <button class="tab active">Web</button><button class="tab">Images</button><button class="tab">News</button><button class="tab">Videos</button>
+    </nav>
+  </section>
 
-const notice = document.getElementById('notice');
+  <section class="quick-actions" aria-label="JAYSEEK tools">
+    <button class="quick" data-message="AI Mode is ready for connection."><span class="emoji">✦</span>AI Mode<small>Explore with AI</small></button>
+    <button class="quick" data-message="Voice Search is ready. Tap the microphone in the search bar."><span class="emoji">🎙</span>Voice Search<small>Speak to search</small></button>
+    <button class="quick" data-message="Voice Note interface selected."><span class="emoji">🎧</span>Voice Note<small>Capture your thoughts</small></button>
+    <button class="quick" data-message="Trending discovery selected."><span class="emoji">↗</span>Trending<small>See what's popular</small></button>
+    <button class="quick" data-message="Your activity panel is below."><span class="emoji">◷</span>Activities<small>Your recent activity</small></button>
+  </section>
 
-function showNotice(message) {
-  notice.textContent = message;
-  notice.style.display = 'block';
-}
+  <div class="section-head"><h2>Explore JAYSEEK</h2><a href="#explore">EXPLORE ALL →</a></div>
+  <div class="pills" id="explore">
+    <button class="pill">Trending</button><button class="pill">Tech News</button><button class="pill">How to</button><button class="pill">Jobs</button><button class="pill">Education</button><button class="pill">Business</button><button class="pill">Science</button><button class="pill">Entertainment</button><button class="pill">Sports</button><button class="pill">World</button>
+  </div>
 
-const resultsBox = document.createElement('section');
+  <div class="content-grid">
+    <section class="panel">
+      <div class="panel-title"><h3>📰 Trending News</h3><span>VIEW ALL →</span></div>
+      <div class="story-list">
+        <article class="story"><div class="thumb">🌍</div><div><div class="tag">WORLD</div><h4>Latest world developments and stories people are following</h4><p>News discovery preview · Sample content</p></div></article>
+        <article class="story"><div class="thumb violet">🤖</div><div><div class="tag">TECHNOLOGY</div><h4>New technology and artificial intelligence updates</h4><p>Technology preview · Sample content</p></div></article>
+        <article class="story"><div class="thumb gold">📈</div><div><div class="tag">BUSINESS</div><h4>Business, markets and economic stories to follow</h4><p>Business preview · Sample content</p></div></article>
+        <article class="story"><div class="thumb green">🎓</div><div><div class="tag">EDUCATION</div><h4>Education news, learning opportunities and updates</h4><p>Education preview · Sample content</p></div></article>
+        <article class="story"><div class="thumb rose">🎭</div><div><div class="tag">ENTERTAINMENT</div><h4>Entertainment, culture and people making headlines</h4><p>Entertainment preview · Sample content</p></div></article>
+      </div>
+    </section>
 
-resultsBox.style.cssText =
-  'max-width:850px;margin:18px auto;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--ink);display:none';
+    <section class="panel">
+      <div class="panel-title"><h3>▶ Trending Videos</h3><span>VIEW ALL →</span></div>
+      <div class="story-list">
+        <article class="story"><div class="thumb violet">▶</div><div><div class="tag">FEATURED VIDEO</div><h4>Discover useful videos and explainers</h4><p>Video discovery preview · Sample content</p></div></article>
+        <article class="story"><div class="thumb">🎬</div><div><div class="tag">EDUCATION</div><h4>Learn something new with educational videos</h4><p>Video discovery preview · Sample content</p></div></article>
+        <article class="story"><div class="thumb gold">🎵</div><div><div class="tag">MUSIC</div><h4>Music, performances and entertainment videos</h4><p>Video discovery preview · Sample content</p></div></article>
+        <article class="story"><div class="thumb green">💡</div><div><div class="tag">HOW TO</div><h4>Practical tutorials, guides and demonstrations</h4><p>Video discovery preview · Sample content</p></div></article>
+        <article class="story"><div class="thumb rose">⚽</div><div><div class="tag">SPORTS</div><h4>Sports highlights and moments to catch up on</h4><p>Video discovery preview · Sample content</p></div></article>
+      </div>
+    </section>
 
-notice.after(resultsBox);
+    <section class="panel activity-panel" id="activities">
+      <div class="panel-title"><h3>◷ Your Activities</h3><span>HISTORY</span></div>
+      <div class="activity-list" id="activityList">
+        <div class="activity"><span class="dot">⌕</span><div><b>Your searches will appear here</b><small>Search history</small></div></div>
+        <div class="activity"><span class="dot">☆</span><div><b>Saved results will appear here</b><small>Your saved items</small></div></div>
+        <div class="activity"><span class="dot">✦</span><div><b>Your AI activity will appear here</b><small>AI Mode</small></div></div>
+        <div class="activity"><span class="dot">🎧</span><div><b>Your voice notes will appear here</b><small>Voice Note</small></div></div>
+      </div>
+    </section>
+  </div>
 
-const searchForm = document.getElementById('searchForm');
+  <section class="panel wide-panel">
+    <div class="section-head"><h2>🔥 Trending Now</h2><a href="#explore">DISCOVER MORE →</a></div>
+    <div class="trend-grid">
+      <div class="trend-card"><b>Technology</b><small>Innovation & digital life</small></div>
+      <div class="trend-card"><b>Education</b><small>Learning & opportunities</small></div>
+      <div class="trend-card"><b>Business</b><small>Markets & entrepreneurship</small></div>
+      <div class="trend-card"><b>Science</b><small>Research & discoveries</small></div>
+      <div class="trend-card"><b>Entertainment</b><small>Music, film & culture</small></div>
+      <div class="trend-card"><b>Sports</b><small>Games & competitions</small></div>
+      <div class="trend-card"><b>World</b><small>Global developments</small></div>
+      <div class="trend-card"><b>Jobs</b><small>Careers & openings</small></div>
+      <div class="trend-card"><b>How to</b><small>Guides & tutorials</small></div>
+      <div class="trend-card"><b>Health & Lifestyle</b><small>Everyday knowledge</small></div>
+    </div>
+  </section>
 
-searchForm.addEventListener('submit', async function(e) {
-  e.preventDefault();
+  <div class="section-head"><h2>More from JAYSEEK</h2><a href="#more">DISCOVER →</a></div>
+  <section class="extra-grid" id="more">
+    <article class="extra-card">🖼️<strong>Images</strong><p>Discover visual content and image results.</p></article>
+    <article class="extra-card">🎥<strong>Videos</strong><p>Explore videos across different topics.</p></article>
+    <article class="extra-card">🎵<strong>Music</strong><p>Find music, artists and performances.</p></article>
+    <article class="extra-card">💼<strong>Jobs</strong><p>Explore career information and opportunities.</p></article>
+    <article class="extra-card">📚<strong>How to</strong><p>Find practical guides and useful explanations.</p></article>
+    <article class="extra-card">✦<strong>AI Mode</strong><p>A dedicated space for AI-assisted discovery.</p></article>
+    <article class="extra-card">🔖<strong>Saved Results</strong><p>Keep useful discoveries together.</p></article>
+    <article class="extra-card">🕘<strong>Search History</strong><p>Return to searches you made earlier.</p></article>
+  </section>
+  <footer class="footer">© 2026 JAYSEEK · Your Home of Credible Results · Discover beyond limits.</footer>
+</main>
 
-  const query = document.getElementById('searchInput').value.trim();
-
-  if (!query) {
-    showNotice('Please enter something to search.');
-    return;
-  }
-
-  showNotice('JAYSEEK is searching...');
-  resultsBox.style.display = 'block';
-  resultsBox.textContent = 'Searching...';
-
-  try {
-    const apiUrl =
-      'https://jseek-search-api-eb46.joelchukwunonso57.workers.dev/search?q=' +
-      encodeURIComponent(query);
-
-    const response = await fetch(apiUrl);
-
-    if (!response.ok) {
-      throw new Error('Search request failed');
-    }
-
-    const data = await response.json();
-
-    resultsBox.replaceChildren();
-
-    const heading = document.createElement('h3');
-    heading.textContent = 'JAYSEEK Search Results';
-    resultsBox.appendChild(heading);
-
-    if (!data.results || data.results.length === 0) {
-      const empty = document.createElement('p');
-      empty.textContent = 'No indexed results found for "' + query + '".';
-      resultsBox.appendChild(empty);
-    } else {
-      data.results.forEach(result => {
-        const article = document.createElement('article');
-        article.style.cssText =
-          'padding:14px 0;border-bottom:1px solid var(--line)';
-
-        const title = document.createElement('h4');
-        title.textContent = result.title || 'Untitled result';
-
-        const description = document.createElement('p');
-        description.textContent =
-          result.description || result.snippet || '';
-
-        const link = document.createElement('a');
-        link.textContent = result.url || 'Open result';
-        link.href = result.url || '#';
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.style.color = 'var(--blue)';
-
-        article.append(title, description, link);
-        resultsBox.appendChild(article);
-      });
-    }
-
-    showNotice(
-      (data.totalResults ?? data.results.length) +
-      ' result(s) found for "' + query + '".'
-    );
-
-  } catch (error) {
-    resultsBox.textContent =
-      'Could not connect. Check the JAYSEEK API connection.';
-    showNotice('Search connection error.');
-  }
-});
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button class="selected"><b>⌂</b>Home</button><button><b>⌕</b>Explore</button><button><b>☆</b>Saved</button><button><b>◉</b>Profile</button>
+</nav>
+<div class="drawer" id="drawer">
+  <div class="drawer-box">
+    <div class="drawer-head"><strong class="brand">JAY<span>SEEK</span></strong><button class="icon-btn" id="closeDrawer">✕</button></div>
+    <div class="drawer-links">
+      <button>⌂ &nbsp; Home</button><button>⌕ &nbsp; Explore</button><button>▣ &nbsp; Web Search</button><button>▧ &nbsp; Images</button><button>📰 &nbsp; News</button><button>▶ &nbsp; Videos</button><button>✦ &nbsp; AI Mode</button><button>🎧 &nbsp; Voice Note</button><button>◷ &nbsp; Activities / Search History</button><button>☆ &nbsp; Saved Results</button><button>⚙ &nbsp; Settings</button><button>ⓘ &nbsp; About JAYSEEK</button><button>✉ &nbsp; Contact Us</button>
+    </div>
+  </div>
+</div>
+<script>
+const notice=document.getElementById('notice');
+function showNotice(message){notice.textContent=message;notice.style.display='block';}
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('searchInput').value.trim();if(!q){showNotice('Type something in the search bar to begin.');return;}showNotice('Your search for “'+q+'” is ready. Connect the JAYSEEK search API to display real results.');const list=document.getElementById('activityList');const item=document.createElement('div');item.className='activity';item.innerHTML='<span class="dot">⌕</span><div><b></b><small>Just now · Search history</small></div>';item.querySelector('b').textContent=q;list.prepend(item);});
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');showNotice(btn.textContent+' search selected. Connect the relevant search service to load live results.');}));
+document.querySelectorAll('.quick').forEach(btn=>btn.addEventListener('click',()=>showNotice(btn.dataset.message)));
+document.getElementById('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('dark');document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?'☀':'☾';});
+const drawer=document.getElementById('drawer');document.getElementById('menuBtn').addEventListener('click',()=>drawer.classList.add('open'));document.getElementById('closeDrawer').addEventListener('click',()=>drawer.classList.remove('open'));drawer.addEventListener('click',e=>{if(e.target===drawer)drawer.classList.remove('open');});
+document.getElementById('micBtn').addEventListener('click',()=>{const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Speech){showNotice('Voice search is not supported by this browser.');return;}const recognition=new Speech();recognition.lang='en-NG';recognition.onresult=e=>{document.getElementById('searchInput').value=e.results[0][0].transcript;};recognition.onerror=()=>showNotice('Voice search could not start. Check microphone permission.');recognition.start();});
+          
