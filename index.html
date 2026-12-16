@@ -27,6 +27,7 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
 .search-wrap input::placeholder{color:var(--muted)}
 .search-icon{font-size:19px;color:var(--muted)}
 .search-wrap button{border:0;border-radius:13px;padding:12px 19px;background:var(--blue);color:#fff;font-weight:800}
+.search-wrap button:disabled{opacity:.6}
 .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px auto 22px}
 .tab{border:1px solid var(--line);border-radius:999px;padding:9px 18px;background:var(--surface);color:var(--muted);font-weight:700}
 .tab.active{background:var(--navy);color:white;border-color:var(--navy)}
@@ -65,10 +66,14 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
 .bottom-nav button{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700;display:grid;gap:4px;justify-items:center}.bottom-nav b{font-size:19px}.bottom-nav .selected{color:var(--blue)}
 .drawer{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);display:none}.drawer.open{display:block}.drawer-box{width:min(310px,85vw);height:100%;background:var(--surface);padding:22px;box-shadow:var(--shadow)}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.drawer-links{display:grid;gap:7px}.drawer-links button{padding:13px;border:0;border-radius:11px;text-align:left;background:var(--surface2);color:var(--ink);font-weight:700}
-.notice{display:none;margin:12px auto 0;max-width:850px;padding:11px 14px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:13px}
-.results-box{max-width:850px;margin:18px auto;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--ink);display:none}
-.result-item{padding:14px 0;border-bottom:1px solid var(--line)}.result-item:last-child{border-bottom:0}
-.result-item h4{margin-bottom:6px}.result-item p{color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:7px}.result-item a{color:var(--blue);overflow-wrap:anywhere}
+.notice{display:none;margin:12px auto 0;max-width:850px;padding:11px 14px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:13px;text-align:left}
+.results-area{display:none;max-width:850px;margin:16px auto 25px;text-align:left}
+.results-heading{font-size:18px;margin-bottom:12px}
+.result-card{padding:15px 0;border-bottom:1px solid var(--line)}
+.result-card a{color:var(--blue);font-size:17px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.result-url{font-size:12px;color:var(--muted);margin:5px 0;overflow-wrap:anywhere}
+.result-card p{font-size:14px;line-height:1.5;color:var(--ink)}
+.result-count{font-size:12px;color:var(--muted);margin-bottom:8px}
 @media(max-width:950px){.content-grid{grid-template-columns:1fr 1fr}.activity-panel{grid-column:1/-1}.activity-list{grid-template-columns:1fr 1fr;column-gap:20px}.trend-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.topbar{height:62px}.brand{font-size:21px}.page{padding-top:15px}.hero{padding-top:20px}.quick-actions{grid-template-columns:repeat(2,1fr)}.quick:last-child{grid-column:span 2}.content-grid{grid-template-columns:1fr}.activity-panel{grid-column:auto}.activity-list{grid-template-columns:1fr}.trend-grid{grid-template-columns:repeat(2,1fr)}.extra-grid{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:82px 1fr}.thumb{height:70px}.search-wrap{border-radius:15px;padding-left:10px}.search-wrap input{font-size:14px;padding:10px 6px}.search-wrap button{padding:11px 13px}.tab{padding:8px 13px;font-size:12px}.panel{padding:14px}}
 @media(min-width:621px){.bottom-nav{display:none}}
@@ -96,18 +101,22 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
       <span class="search-icon">⌕</span>
       <input id="searchInput" type="search" placeholder="What are you looking for today?" aria-label="Search JAYSEEK">
       <button type="button" id="micBtn" title="Voice search">🎙</button>
-      <button type="submit">Search</button>
+      <button type="submit" id="searchButton">Search</button>
     </form>
     <div class="notice" id="notice" role="status"></div>
-    <section class="results-box" id="resultsBox" aria-live="polite"></section>
+    <section class="results-area" id="resultsArea" aria-live="polite">
+      <h2 class="results-heading">JAYSEEK Search Results</h2>
+      <div class="result-count" id="resultCount"></div>
+      <div id="resultsList"></div>
+    </section>
     <nav class="tabs" aria-label="Search categories">
-      <button class="tab active">Web</button><button class="tab">Images</button><button class="tab">News</button><button class="tab">Videos</button>
+      <button class="tab active" type="button">Web</button><button class="tab" type="button">Images</button><button class="tab" type="button">News</button><button class="tab" type="button">Videos</button>
     </nav>
   </section>
   <section class="quick-actions" aria-label="JAYSEEK tools">
-    <button class="quick" data-message="AI Mode is ready for connection."><span class="emoji">✦</span>AI Mode<small>Explore with AI</small></button>
+    <button class="quick" data-message="AI Mode is not connected yet."><span class="emoji">✦</span>AI Mode<small>Explore with AI</small></button>
     <button class="quick" data-message="Voice Search is ready. Tap the microphone in the search bar."><span class="emoji">🎙</span>Voice Search<small>Speak to search</small></button>
-    <button class="quick" data-message="Voice Note interface selected."><span class="emoji">🎧</span>Voice Note<small>Capture your thoughts</small></button>
+    <button class="quick" data-message="Voice Note is a preview and recording is not connected yet."><span class="emoji">🎧</span>Voice Note<small>Capture your thoughts</small></button>
     <button class="quick" data-message="Trending discovery selected."><span class="emoji">↗</span>Trending<small>See what's popular</small></button>
     <button class="quick" data-message="Your activity panel is below."><span class="emoji">◷</span>Activities<small>Your recent activity</small></button>
   </section>
@@ -149,28 +158,12 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
   <section class="panel wide-panel">
     <div class="section-head"><h2>🔥 Trending Now</h2><a href="#explore">DISCOVER MORE →</a></div>
     <div class="trend-grid">
-      <div class="trend-card"><b>Technology</b><small>Innovation & digital life</small></div>
-      <div class="trend-card"><b>Education</b><small>Learning & opportunities</small></div>
-      <div class="trend-card"><b>Business</b><small>Markets & entrepreneurship</small></div>
-      <div class="trend-card"><b>Science</b><small>Research & discoveries</small></div>
-      <div class="trend-card"><b>Entertainment</b><small>Music, film & culture</small></div>
-      <div class="trend-card"><b>Sports</b><small>Games & competitions</small></div>
-      <div class="trend-card"><b>World</b><small>Global developments</small></div>
-      <div class="trend-card"><b>Jobs</b><small>Careers & openings</small></div>
-      <div class="trend-card"><b>How to</b><small>Guides & tutorials</small></div>
-      <div class="trend-card"><b>Health & Lifestyle</b><small>Everyday knowledge</small></div>
+      <div class="trend-card"><b>Technology</b><small>Innovation & digital life</small></div><div class="trend-card"><b>Education</b><small>Learning & opportunities</small></div><div class="trend-card"><b>Business</b><small>Markets & entrepreneurship</small></div><div class="trend-card"><b>Science</b><small>Research & discoveries</small></div><div class="trend-card"><b>Entertainment</b><small>Music, film & culture</small></div><div class="trend-card"><b>Sports</b><small>Games & competitions</small></div><div class="trend-card"><b>World</b><small>Global developments</small></div><div class="trend-card"><b>Jobs</b><small>Careers & openings</small></div><div class="trend-card"><b>How to</b><small>Guides & tutorials</small></div><div class="trend-card"><b>Health & Lifestyle</b><small>Everyday knowledge</small></div>
     </div>
   </section>
   <div class="section-head"><h2>More from JAYSEEK</h2><a href="#more">DISCOVER →</a></div>
   <section class="extra-grid" id="more">
-    <article class="extra-card">🖼️<strong>Images</strong><p>Discover visual content and image results.</p></article>
-    <article class="extra-card">🎥<strong>Videos</strong><p>Explore videos across different topics.</p></article>
-    <article class="extra-card">🎵<strong>Music</strong><p>Find music, artists and performances.</p></article>
-    <article class="extra-card">💼<strong>Jobs</strong><p>Explore career information and opportunities.</p></article>
-    <article class="extra-card">📚<strong>How to</strong><p>Find practical guides and useful explanations.</p></article>
-    <article class="extra-card">✦<strong>AI Mode</strong><p>A dedicated space for AI-assisted discovery.</p></article>
-    <article class="extra-card">🔖<strong>Saved Results</strong><p>Keep useful discoveries together.</p></article>
-    <article class="extra-card">🕘<strong>Search History</strong><p>Return to searches you made earlier.</p></article>
+    <article class="extra-card">🖼️<strong>Images</strong><p>Discover visual content and image results.</p></article><article class="extra-card">🎥<strong>Videos</strong><p>Explore videos across different topics.</p></article><article class="extra-card">🎵<strong>Music</strong><p>Find music, artists and performances.</p></article><article class="extra-card">💼<strong>Jobs</strong><p>Explore career information and opportunities.</p></article><article class="extra-card">📚<strong>How to</strong><p>Find practical guides and useful explanations.</p></article><article class="extra-card">✦<strong>AI Mode</strong><p>A dedicated space for AI-assisted discovery.</p></article><article class="extra-card">🔖<strong>Saved Results</strong><p>Keep useful discoveries together.</p></article><article class="extra-card">🕘<strong>Search History</strong><p>Return to searches you made earlier.</p></article>
   </section>
   <footer class="footer">© 2026 JAYSEEK · Your Home of Credible Results · Discover beyond limits.</footer>
 </main>
@@ -186,54 +179,27 @@ h1{font-size:clamp(27px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin-
   </div>
 </div>
 <script>
+const API_URL = 'https://jseek-search-api-eb46.joelchukwunonso57.workers.dev';
 const notice = document.getElementById('notice');
-const searchInput = document.getElementById('searchInput');
+const resultsArea = document.getElementById('resultsArea');
+const resultsList = document.getElementById('resultsList');
+const resultCount = document.getElementById('resultCount');
 const searchForm = document.getElementById('searchForm');
-const resultsBox = document.getElementById('resultsBox');
-
-function showNotice(message) {
-  notice.textContent = message;
-  notice.style.display = 'block';
+const searchInput = document.getElementById('searchInput');
+const searchButton = document.getElementById('searchButton');
+function showNotice(message){notice.textContent=message;notice.style.display='block';}
+function hideNotice(){notice.style.display='none';}
+function addActivity(query){
+  const list=document.getElementById('activityList');
+  const item=document.createElement('div');
+  item.className='activity';
+  const dot=document.createElement('span');dot.className='dot';dot.textContent='⌕';
+  const content=document.createElement('div');
+  const title=document.createElement('b');title.textContent=query;
+  const small=document.createElement('small');small.textContent='Just now · Search history';
+  content.append(title,small);item.append(dot,content);list.prepend(item);
 }
-
-searchForm.addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const query = searchInput.value.trim();
-
-  if (!query) {
-    showNotice('Please enter something to search.');
-    return;
-  }
-
-  showNotice('JAYSEEK is searching...');
-  resultsBox.style.display = 'block';
-  resultsBox.textContent = 'Searching...';
-
-  const activityList = document.getElementById('activityList');
-  const activity = document.createElement('div');
-  activity.className = 'activity';
-  const dot = document.createElement('span');
-  dot.className = 'dot';
-  dot.textContent = '⌕';
-  const details = document.createElement('div');
-  const searchName = document.createElement('b');
-  searchName.textContent = query;
-  const searchTime = document.createElement('small');
-  searchTime.textContent = 'Just now · Search history';
-  details.append(searchName, searchTime);
-  activity.append(dot, details);
-  activityList.prepend(activity);
-
-  try {
-    const apiUrl =
-      'https://jseek-search-api-eb46.joelchukwunonso57.workers.dev/search?q=' +
-      encodeURIComponent(query);
-
-    const response = await fetch(apiUrl);
-    if (!response.ok) throw new Error('Search request failed');
-
-    const data = await response.json();
-    const results = Array.isArray(data.results) ? data.results : [];
-
-    resultsBox.replaceChildren();
-    const heading = document.c
+function displayResults(data){
+  resultsList.replaceChildren();
+  const results=Array.isArray(data.results)?data.results:[];
+  resultCount.textContent=(data.totalResults ?? results.length)+' result(s) for "'+(data.query||'')+'"';
